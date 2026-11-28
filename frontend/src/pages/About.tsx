@@ -4,6 +4,86 @@ import LeaderAvatar from "@/components/LeaderAvatar";
 import SectionHeading from "@/components/SectionHeading";
 import { differentiators, leadership } from "@/lib/site-data";
 
+type OfferItem = { name: string; to?: string };
+type OfferGroup = { title: string; to?: string; items: OfferItem[] };
+
+const sw = "/services/software-solutions";
+const ai = "/services/ai-solutions";
+const cyber = "/services/cybersecurity";
+
+const offerGroups: OfferGroup[] = [
+  {
+    title: "Custom Software with AI Features",
+    to: sw,
+    items: [
+      { name: "ERP Solutions", to: `${sw}/erp-software` },
+      { name: "CRM Solutions", to: `${sw}/crm-software` },
+      { name: "HRM & HRIS Solutions", to: `${sw}/hrm-hris-software` },
+      { name: "Inventory & Warehouse Management", to: `${sw}/inventory-warehouse-management-software` },
+      { name: "E-commerce Solutions", to: `${sw}/ecommerce-website-development` },
+      { name: "POS & Accounting Software", to: `${sw}/pos-accounting-software` },
+      { name: "School & Learning Management Systems", to: `${sw}/school-management-lms-software` },
+      { name: "Hospital Management Systems", to: `${sw}/hospital-management-software` },
+      { name: "Custom Software Development", to: `${sw}/custom-software-development` },
+      { name: "Business Intelligence & Data Analytics", to: `${sw}/business-intelligence-data-analytics` },
+    ],
+  },
+  {
+    title: "AI Solutions",
+    to: ai,
+    items: [
+      { name: "AI Engineering", to: ai },
+      { name: "AI Automation", to: `${ai}/ai-workflow-automation` },
+      { name: "AI Agent Development", to: `${ai}/ai-agents-development` },
+      { name: "AI Chatbots & Virtual Assistants", to: `${ai}/ai-chatbot-development` },
+      { name: "AI Workflow Integration", to: `${ai}/ai-erp-crm-hrm-integration` },
+      { name: "Predictive Analytics & Forecasting", to: `${ai}/predictive-analytics-forecasting` },
+      { name: "Knowledge Assistants with RAG", to: `${ai}/rag-knowledge-assistant` },
+      { name: "AI-Powered Customer Support", to: `${ai}/ai-customer-support` },
+    ],
+  },
+  {
+    title: "Digital Solutions",
+    items: [
+      { name: "Website Design & Development" },
+      { name: "Website Maintenance & Management" },
+      { name: "Social Platform Management" },
+      { name: "Digital Content & Campaign Management" },
+      { name: "Search Engine Optimization (SEO, AEO & GEO)" },
+    ],
+  },
+  {
+    title: "Cyber Security Solutions",
+    to: cyber,
+    items: [
+      { name: "Vulnerability Assessment & Penetration Testing (VAPT)", to: cyber },
+      { name: "Network Traffic Monitoring", to: cyber },
+    ],
+  },
+  {
+    title: "Professional IT Training",
+    to: "/courses",
+    items: [
+      { name: "Networking", to: "/courses/networking-ccna-ccnp-training" },
+      { name: "Server Administration", to: "/courses/server-administration-windows-linux-training" },
+      { name: "Cybersecurity", to: "/courses/cybersecurity-ceh-chfi-soc-training" },
+      { name: "Advanced Certifications", to: "/courses/cissp-cisa-cism-lead-auditor-training" },
+      { name: "Data Analytics", to: "/courses/data-analytics-power-bi-excel-training" },
+      { name: "Programming", to: "/courses/programming-python-java-c-courses" },
+      { name: "Database Administration", to: "/courses/database-administration-training" },
+      { name: "Cloud", to: "/courses/cloud-aws-azure-gcp-training" },
+      { name: "Microsoft Office", to: "/courses/microsoft-office-training" },
+    ],
+  },
+  {
+    title: "Flagship Product & More",
+    items: [
+      { name: "BAIDA Data Analytics Platform", to: "/flagship-product" },
+      { name: "Study Abroad Guidance", to: "/study-abroad" },
+    ],
+  },
+];
+
 export default function About() {
   return (
     <div data-testid="about-page">
@@ -16,16 +96,49 @@ export default function About() {
           <div className="about-story-copy">
             <h1 data-testid="about-story-title">Technology with purpose, built around your needs.</h1>
             <p data-testid="about-story-paragraph-one">
-              BACT IT delivers software, secure IT infrastructure, cybersecurity, AI integration, professional IT
-              training, study abroad guidance, and digital marketing solutions.
+              BACT IT (Business Application &amp; Communication Technology) is a global technology solutions company
+              headquartered in Dhaka, Bangladesh, with offices in Sydney, Australia and New York, USA. We deliver custom
+              software with AI features, AI solutions, digital solutions, cyber security and professional IT training.
             </p>
             <p data-testid="about-story-paragraph-two">
-              Our integrated approach brings these capabilities together, with solutions shaped around each
-              organization and designed to evolve as needs change.
+              Our integrated approach brings these capabilities together, with solutions shaped around each organization and
+              designed to evolve as needs change.
             </p>
             <Link to="/contact" className="text-action" data-testid="about-contact-link">
               Tell us what you need <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block about-principles" data-testid="about-offers-section">
+        <div className="page-container">
+          <SectionHeading
+            eyebrow="What BACT IT Offers"
+            title="Software, AI, digital, security and training from one team."
+            description="Everything BACT IT provides for businesses in Bangladesh, Australia, the USA and worldwide."
+            testId="about-offers-heading"
+          />
+          <div className="principles-grid" data-testid="about-offers-grid">
+            {offerGroups.map((group, index) => (
+              <article key={group.title} className="principle-card" data-testid={`about-offer-${index + 1}`}>
+                <span>0{index + 1}</span>
+                <h3>{group.to ? <Link to={group.to}>{group.title}</Link> : group.title}</h3>
+                <ul className="country-service-list">
+                  {group.items.map((item) => (
+                    <li key={item.name}>
+                      {item.to ? (
+                        <Link to={item.to} className="country-service-item">
+                          {item.name}
+                        </Link>
+                      ) : (
+                        <span className="country-service-item">{item.name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>

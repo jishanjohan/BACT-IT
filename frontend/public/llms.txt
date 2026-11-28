@@ -1,0 +1,66 @@
+# BACT IT
+
+> BACT IT (Business Application & Communication Technology) is a global technology solutions company headquartered in Dhaka, Bangladesh, with offices in Sydney, Australia and New York, USA. It provides custom software with AI features, AI solutions, digital solutions, cyber security and professional IT training.
+
+## Offices
+- Dhaka, Bangladesh (headquarters and engineering team)
+- Sydney, Australia: https://www.bactit.com/australia
+- New York, USA: https://www.bactit.com/usa
+
+## Custom Software with AI Features
+- ERP Solutions
+- CRM Solutions
+- HRM & HRIS Solutions
+- Inventory & Warehouse Management
+- E-commerce Solutions
+- POS & Accounting Software
+- School & Learning Management Systems
+- Learning Management Software (LMS)
+- Hospital Management Systems
+- Custom Software Development
+- Business Intelligence & Data Analytics
+More: https://www.bactit.com/services/software-solutions
+
+## AI Solutions
+- AI Engineering and AI Automation
+- AI Agent Development
+- AI Chatbots & Virtual Assistants
+- AI Workflow Integration (ERP, CRM, HRM)
+- Predictive Analytics & Forecasting
+- Intelligent Document Processing
+- Knowledge Assistants with RAG
+- AI-Powered Customer Support
+More: https://www.bactit.com/services/ai-solutions
+
+## Flagship Product
+- BAIDA: data analytics and business intelligence platform: https://www.bactit.com/flagship-product
+
+## Digital Solutions
+- Website Design & Development
+- Website Maintenance & Management
+- Social Platform Management
+- Digital Content & Campaign Management
+- Search Engine Optimization (SEO, AEO & GEO)
+
+## Cyber Security Solutions
+- Vulnerability Assessment & Penetration Testing (VAPT)
+- Network Traffic Monitoring
+More: https://www.bactit.com/services/cybersecurity
+
+## Professional IT Training (online and onsite)
+- Networking (CCNA, CCNP)
+- Server Administration (Windows & Linux)
+- Cybersecurity (CEH, CHFI, SOC)
+- Advanced Certifications (CISSP, CISA, CISM, Lead Auditor)
+- Data Analytics (Power BI, Excel)
+- Programming (Python, Java, C#)
+- Database Administration
+- Cloud (AWS, Azure, GCP)
+- Microsoft Office
+More: https://www.bactit.com/courses
+
+## Other Services
+- Study abroad guidance: https://www.bactit.com/study-abroad
+
+## Contact
+- https://www.bactit.com/contact
