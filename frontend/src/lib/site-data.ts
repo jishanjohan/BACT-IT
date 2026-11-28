@@ -705,7 +705,7 @@ export const whatsapp = {
 };
 
 export const socialLinks = {
-  facebook: "https://www.facebook.com/BactITofBangladesh",
+  facebook: "https://www.facebook.com/Bact.IT.bd",
   instagram: "https://www.instagram.com/bact_it",
   linkedin: "https://www.linkedin.com/company/bact-it/",
 };

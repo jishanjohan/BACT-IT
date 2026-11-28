@@ -12,7 +12,7 @@ OFFICES
 - Bangladesh: CNS Tower, Panthapath, Dhaka, Bangladesh. Phone +8801990-937354
 - USA: 9741 80 Street, Ozone Park, NY 11416, USA. Phone +1 (917) 880 5320
 - Australia: 20 King Edward St, Rockdale, Sydney, Australia. Phone +61 480 580 007
-Social: facebook.com/BactITofBangladesh, instagram.com/bact_it, linkedin.com/company/bact-it
+Social: facebook.com/Bact.IT.bd, instagram.com/bact_it, linkedin.com/company/bact-it
 
 SERVICES
 1. Software Solutions with AI Integration — all 11 categories are available now, each customized to the client's
