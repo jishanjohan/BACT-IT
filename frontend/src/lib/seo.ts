@@ -131,6 +131,18 @@ const pages: Record<string, PageSeo> = {
       "Contact BACT IT in Dhaka, Bangladesh (+880 1990-937354), Sydney, Australia or New York, USA for software, website development, cybersecurity, IT training and study abroad enquiries.",
     keywords: [...brandKeywords, "contact BACT IT", "IT company Panthapath Dhaka", "IT support Dhaka", "IT company Ozone Park NY", "IT company Rockdale Sydney"],
   },
+  "/australia": {
+    title: "BACT IT Australia | Custom Software, AI, Cyber Security & IT Training in Sydney",
+    description:
+      "BACT IT Australia, Sydney office: custom software with AI features, AI solutions, website design and development, cyber security (VAPT) and IT training for businesses across Australia.",
+    keywords: [...brandKeywords, "software company in Australia", "custom software development Australia", "web design company in Sydney", "AI solutions Australia", "cyber security company Australia", "VAPT Australia", "IT training in Australia", "IT company Sydney"],
+  },
+  "/usa": {
+    title: "BACT IT USA | Custom Software, AI, Cyber Security & IT Training in New York",
+    description:
+      "BACT IT USA, New York office: custom software with AI features, AI solutions, website design and development, cyber security (VAPT) and IT training for US companies, with an offshore team in Dhaka.",
+    keywords: [...brandKeywords, "software company in USA", "custom software development USA", "offshore software development", "web design company in New York", "AI solutions USA", "cyber security company USA", "VAPT USA", "IT training in USA"],
+  },
 };
 
 const serviceKeywords: Record<string, string[]> = {
@@ -141,7 +153,9 @@ const serviceKeywords: Record<string, string[]> = {
   "it-training": ["best IT training company in Bangladesh", "best IT training in Australia", "best IT training in USA", "best networking training", "best cybersecurity training", "best online IT training", "professional IT training", "IT training in Bangladesh", "IT training center Dhaka", "CompTIA A+ course Dhaka", "CCNA training Dhaka", "CCNP course Bangladesh", "Linux course Dhaka", "CEH course Bangladesh", "SOC analyst training", "best CISSP training", "CISSP CISA CISM training", "Power BI course Bangladesh", "Python course Dhaka", "Java C# course Dhaka", "Oracle DBA training", "SQL Server course", "AWS Azure GCP training", "Microsoft Office course Dhaka", "আইটি ট্রেনিং"],
   "study-abroad": ["study abroad consultancy Bangladesh", "student visa consultant Dhaka", "study in Australia from Bangladesh", "study in USA from Bangladesh", "বিদেশে পড়াশোনা"],
   "digital-marketing": ["best digital marketing company", "digital marketing agency Bangladesh", "digital marketing agency Australia", "digital marketing agency USA", "SEO services Dhaka", "social media marketing Bangladesh", "website design Dhaka", "ডিজিটাল মার্কেটিং"],
-};const privatePage: PageSeo = { title: "BACT IT | Staff area", description: "BACT IT staff area.", keywords: [], noindex: true };
+};
+
+const privatePage: PageSeo = { title: "BACT IT | Staff area", description: "BACT IT staff area.", keywords: [], noindex: true };
 const notFound: PageSeo = { ...pages["/services"], noindex: true };
 
 export function getPageSeo(pathname: string): PageSeo {
