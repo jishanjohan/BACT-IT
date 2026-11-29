@@ -173,6 +173,16 @@ export const services: ServiceInfo[] = [
           "Centralized endpoint monitoring",
         ],
       },
+          {
+      title: "VAPT (Vulnerability Assessment and Penetration Testing)",
+      description: "Find and fix security weaknesses before attackers do.",
+      features: [
+        "Web and mobile application penetration testing",
+        "Network and server vulnerability assessment",
+        "Detailed risk report with fix recommendations",
+        "Re-testing after fixes are applied",
+      ],
+    },
       {
         title: "Application security and vulnerability assessment",
         description: "Find weaknesses before attackers do.",
