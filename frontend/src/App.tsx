@@ -10,6 +10,7 @@ import Courses from "@/pages/Courses";
 import FlagshipProduct from "@/pages/FlagshipProduct";
 import Industries from "@/pages/Industries";
 import Home from "@/pages/Home";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import StudyAbroad from "@/pages/StudyAbroad";
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/courses/:slug" element={<TrainingTrackPage />} />
         <Route path="/study-abroad" element={<StudyAbroad />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/admin" element={<AdminInbox />} />
         <Route path="/sign-in/*" element={<AdminSignIn />} />
         <Route path="/sign-up/*" element={<AdminSignUp />} />
