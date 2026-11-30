@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { apiDownload, apiGet, apiPatch } from "@/lib/api";
 import type { AdminMe, ChatTranscriptMessage, InquiryAdmin, InquiryStatus, InquiryStatusUpdate } from "@/lib/admin";
 import CertificatesAdmin from "@/components/CertificatesAdmin";
+import MediaAdmin from "@/components/MediaAdmin";
 
 const STATUS_LABELS: Record<InquiryStatus, string> = { new: "New", contacted: "Contacted", closed: "Closed" };
 const FILTERS: ("all" | InquiryStatus)[] = ["all", "new", "contacted", "closed"];
@@ -202,6 +203,7 @@ function InboxContent() {
           </>
         )}
                 {me.data?.is_admin && <ServiceContentEditor />}
+        {me.data?.is_admin && <CertificatesAdmin />}
         {me.data?.is_admin && <CertificatesAdmin />}
       </div>
 

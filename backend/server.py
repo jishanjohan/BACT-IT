@@ -22,6 +22,7 @@ from routers.chat import router as chat_router
 from routers.admin import router as admin_router
 from routers.content import router as content_router
 from routers.certificates import router as certificates_router
+from routers.media import router as media_router
 from clerk_auth import clerk_router
 
 ROOT_DIR = Path(__file__).parent
@@ -49,6 +50,7 @@ api_router.include_router(chat_router)
 api_router.include_router(admin_router)
 api_router.include_router(content_router)
 api_router.include_router(certificates_router)
+api_router.include_router(media_router)
 
 
 # Define Models
