@@ -8,6 +8,10 @@ import AdminSignUp from "@/pages/AdminSignUp";
 import Contact from "@/pages/Contact";
 import Courses from "@/pages/Courses";
 import FlagshipProduct from "@/pages/FlagshipProduct";
+import VerifyCertificate from "@/pages/VerifyCertificate";
+import Blog from "@/pages/Blog";
+import Videos from "@/pages/Videos";
+import CareerCounseling from "./pages/CareerCounseling";
 import Industries from "@/pages/Industries";
 import Home from "@/pages/Home";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -31,6 +35,11 @@ export default function App() {
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/services/:group/:slug" element={<SolutionPage />} />
         <Route path="/flagship-product" element={<FlagshipProduct />} />
+        <Route path="/verify" element={<VerifyCertificate />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<Blog />} />
+        <Route path="/videos" element={<Videos />} />
+        <Route path="/career-counseling" element={<CareerCounseling />} />
         <Route path="/industries" element={<Industries />} />
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:slug" element={<TrainingTrackPage />} />

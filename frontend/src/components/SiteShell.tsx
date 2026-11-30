@@ -17,6 +17,8 @@ const servicesMenuItems = serviceMenu.filter(
   (s) => s !== trainingService && s.slug !== "study-abroad" && !s.to.endsWith("/study-abroad"),
 );
 
+const sw = "/services/software-solutions";
+
 const navigation: NavItem[] = [
   {
     label: "About",
@@ -38,7 +40,26 @@ const navigation: NavItem[] = [
     label: "Flagship Product",
     to: "/flagship-product",
     id: "nav-flagship-link",
-    sections: [{ title: "BAIDA", to: "/flagship-product", links: [] }],
+    sections: [
+      { title: "BAIDA", to: "/flagship-product", links: [] },
+      {
+        title: "Software Solutions",
+        to: sw,
+        links: [
+          { label: "ERP Solutions", to: `${sw}/erp-software` },
+          { label: "Inventory Management Software", to: `${sw}/inventory-warehouse-management-software` },
+          { label: "Learning Management Software", to: `${sw}/school-management-lms-software` },
+          { label: "School Management Software", to: `${sw}/school-management-lms-software#school` },
+          { label: "HRM Software", to: `${sw}/hrm-hris-software` },
+          { label: "HRIS Software", to: `${sw}/hrm-hris-software#hris` },
+          { label: "CRM Software", to: `${sw}/crm-software` },
+          { label: "POS & Accounting Software", to: `${sw}/pos-accounting-software` },
+          { label: "Hospital Management Software", to: `${sw}/hospital-management-software` },
+          { label: "Custom Software Development", to: `${sw}/custom-software-development` },
+          { label: "Business Intelligence & Data Analytics", to: `${sw}/business-intelligence-data-analytics` },
+        ],
+      },
+    ],
   },
   {
     label: "IT Training",
@@ -346,9 +367,12 @@ export function SiteFooter() {
 
         <div className="footer-column" data-testid="footer-learning-column">
           <h3 data-testid="footer-learning-heading">Learning & guidance</h3>
-          <Link to="/courses" data-testid="footer-courses-link">Training & courses</Link>
+                    <Link to="/services/it-training" data-testid="footer-it-training-link">Professional IT training</Link>
           <Link to="/study-abroad" data-testid="footer-study-abroad-link">Study abroad</Link>
-          <Link to="/services/it-training" data-testid="footer-it-training-link">Professional IT training</Link>
+          <Link to="/career-counseling" data-testid="footer-career-link">Career counseling</Link>
+          <Link to="/verify" data-testid="footer-verify-link">Verify Student Certificate &amp; ID</Link>
+          <Link to="/blog" data-testid="footer-blog-link">Blog</Link>
+          <Link to="/videos" data-testid="footer-videos-link">Videos</Link>
         </div>
 
         <div className="footer-column footer-contact-column" data-testid="footer-contact-column">
