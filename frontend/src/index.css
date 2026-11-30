@@ -6106,3 +6106,16 @@ textarea:focus-visible {
 }
 [data-testid="about-offers-section"] { display: none; }
 .about-hero { background-image: url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80"); }
+/* Mega menu: same text style for all items */
+.mega-menu-title,
+.mega-menu-title ~ ul a {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.mega-menu-title ~ ul a:hover,
+a.mega-menu-title:hover {
+  color: #f26b1d !important;
+}
