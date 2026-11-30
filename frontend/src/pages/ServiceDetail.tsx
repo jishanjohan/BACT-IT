@@ -19,6 +19,7 @@ const serviceImages: Record<string, { src: string; alt: string }> = {
   "software-development": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
   "software-solutions": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
   "software": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
+    "digital-marketing": { src: img("photo-1460925895917-afdab827c52f"), alt: "Digital marketing analytics dashboard" },
 };
 
 export default function ServiceDetail() {
