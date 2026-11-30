@@ -1,8 +1,8 @@
-import * as media from "../lib/media-data";
+import { useEffect, useState } from "react";
+import { useBlogs } from "@/lib/use-blogs";
+import { youtubeId } from "@/pages/Videos";
 
-const all = Object.values(media).filter(Array.isArray) as any[][];
-const blogs: any[] = all.find((a) => a.length && a[0]?.slug) || [];
-const videos: any[] = all.find((a) => a !== blogs) || [];
+const API = "https://bact-it.vercel.app/api";
 
 const card: React.CSSProperties = {
   background: "#fff",
@@ -15,23 +15,27 @@ const card: React.CSSProperties = {
   display: "block",
 };
 
+const grid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 20 };
+
 function Header({ title, link }: { title: string; link: string }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
       <h2 style={{ fontSize: 28, margin: 0, color: "#0f172a" }}>{title}</h2>
-      <a href={link} style={{ color: "#2563eb", fontWeight: 700, textDecoration: "none" }}>
-        View all →
-      </a>
+      <a href={link} style={{ color: "#2563eb", fontWeight: 700, textDecoration: "none" }}>View all →</a>
     </div>
   );
 }
 
 export default function AboutMedia() {
-  const grid: React.CSSProperties = {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
-    gap: 20,
-  };
+  const blogs = useBlogs();
+  const [videos, setVideos] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch(`${API}/media/videos`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setVideos)
+      .catch(() => {});
+  }, []);
 
   return (
     <section style={{ background: "#f8fafc", padding: "60px 20px" }}>
@@ -40,18 +44,10 @@ export default function AboutMedia() {
         <div style={grid}>
           {blogs.slice(0, 3).map((b) => (
             <a key={b.slug} href={`/blog/${b.slug}`} style={card}>
-              {(b.image || b.cover || b.coverImage) && (
-                <img
-                  src={b.image || b.cover || b.coverImage}
-                  alt={b.title}
-                  style={{ width: "100%", height: 170, objectFit: "cover" }}
-                />
-              )}
+              {b.image && <img src={b.image} alt={b.title} style={{ width: "100%", height: 170, objectFit: "cover" }} />}
               <div style={{ padding: 18 }}>
                 <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "#0f172a" }}>{b.title}</h3>
-                <p style={{ margin: 0, color: "#64748b", fontSize: 14, lineHeight: 1.6 }}>
-                  {b.excerpt || b.summary || b.description || ""}
-                </p>
+                <p style={{ margin: 0, color: "#64748b", fontSize: 14, lineHeight: 1.6 }}>{b.excerpt || ""}</p>
               </div>
             </a>
           ))}
@@ -66,10 +62,15 @@ export default function AboutMedia() {
           </div>
         ) : (
           <div style={grid}>
-            {videos.slice(0, 3).map((v, i) => (
-              <a key={i} href="/videos" style={card}>
+            {videos.slice(0, 3).map((v) => (
+              <a key={v.video_id} href="/videos" style={card}>
+                <img
+                  src={`https://img.youtube.com/vi/${youtubeId(v.youtube_url)}/hqdefault.jpg`}
+                  alt={v.title}
+                  style={{ width: "100%", height: 170, objectFit: "cover" }}
+                />
                 <div style={{ padding: 18 }}>
-                  <h3 style={{ margin: 0, fontSize: 18, color: "#0f172a" }}>{v.title}</h3>
+                  <h3 style={{ margin: 0, fontSize: 18, color: "#0f172a" }}>▶ {v.title}</h3>
                 </div>
               </a>
             ))}
