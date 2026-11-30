@@ -6119,3 +6119,24 @@ textarea:focus-visible {
 a.mega-menu-title:hover {
   color: #f26b1d !important;
 }
+/* Mega menu: fully uniform */
+.mega-menu-title,
+.mega-menu-title ~ ul a {
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+.mega-menu-title {
+  border: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+.mega-menu-title ~ ul {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  list-style: none !important;
+}
+.mega-menu-title ~ ul li {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
