@@ -6140,3 +6140,8 @@ a.mega-menu-title:hover {
   padding-left: 0 !important;
   margin-left: 0 !important;
 }
+.mega-menu-title,
+.mega-menu-title ~ ul a {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
