@@ -13,6 +13,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { apiDownload, apiGet, apiPatch } from "@/lib/api";
 import type { AdminMe, ChatTranscriptMessage, InquiryAdmin, InquiryStatus, InquiryStatusUpdate } from "@/lib/admin";
+import CertificatesAdmin from "@/components/CertificatesAdmin";
 
 const STATUS_LABELS: Record<InquiryStatus, string> = { new: "New", contacted: "Contacted", closed: "Closed" };
 const FILTERS: ("all" | InquiryStatus)[] = ["all", "new", "contacted", "closed"];
@@ -200,7 +201,8 @@ function InboxContent() {
             )}
           </>
         )}
-        {me.data?.is_admin && <ServiceContentEditor />}
+                {me.data?.is_admin && <ServiceContentEditor />}
+        {me.data?.is_admin && <CertificatesAdmin />}
       </div>
 
       <Sheet open={!!selected} onOpenChange={(open) => !open && setSelectedId(null)}>
