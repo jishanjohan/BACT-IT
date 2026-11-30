@@ -361,8 +361,7 @@ export function SiteFooter() {
           <Link to="/flagship-product" data-testid="footer-flagship-link">BAIDA flagship product</Link>
           <Link to="/industries" data-testid="footer-industries-link">Industries</Link>
           <Link to="/australia" data-testid="footer-australia-link">BACT IT Australia</Link>
-          <Link to="/usa" data-testid="footer-usa-link">BACT IT USA</Link>
-          <Link to="/admin" data-testid="footer-team-login-link">Team login</Link>
+          <Link to="/usa" data-testid="footer-usa-link">BACT IT USA</Link>-
         </div>
 
         <div className="footer-column" data-testid="footer-learning-column">
