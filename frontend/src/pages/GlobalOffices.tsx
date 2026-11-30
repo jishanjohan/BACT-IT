@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageIntro from "@/components/PageIntro";
@@ -101,6 +102,141 @@ const serviceGroups: ServiceGroup[] = [
   },
 ];
 
+/* ---------- Technologies ---------- */
+const dev = (n: string, f: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${n}/${n}-${f}.svg`;
+const si = (n: string) => `https://cdn.simpleicons.org/${n}`;
+
+type Tech = { name: string; logo: string };
+const techGroups: { title: string; items: Tech[] }[] = [
+  {
+    title: "Frontend",
+    items: [
+      { name: "React", logo: dev("react", "original") },
+      { name: "Next.js", logo: dev("nextjs", "original") },
+      { name: "TypeScript", logo: dev("typescript", "original") },
+      { name: "JavaScript", logo: dev("javascript", "original") },
+      { name: "Vite", logo: dev("vitejs", "original") },
+      { name: "Tailwind CSS", logo: dev("tailwindcss", "original") },
+      { name: "HTML5", logo: dev("html5", "original") },
+      { name: "CSS3", logo: dev("css3", "original") },
+      { name: "Flutter", logo: dev("flutter", "original") },
+      { name: "React Native", logo: dev("react", "original") },
+    ],
+  },
+  {
+    title: "Backend",
+    items: [
+      { name: "Node.js", logo: dev("nodejs", "original") },
+      { name: "Python", logo: dev("python", "original") },
+      { name: "FastAPI", logo: dev("fastapi", "original") },
+      { name: "Django", logo: dev("django", "plain") },
+      { name: "PHP", logo: dev("php", "original") },
+      { name: "Laravel", logo: dev("laravel", "original") },
+      { name: "Java / Spring Boot", logo: dev("spring", "original") },
+      { name: ".NET / C#", logo: dev("csharp", "original") },
+    ],
+  },
+  {
+    title: "Database",
+    items: [
+      { name: "MongoDB", logo: dev("mongodb", "original") },
+      { name: "PostgreSQL", logo: dev("postgresql", "original") },
+      { name: "MySQL", logo: dev("mysql", "original") },
+      { name: "SQL Server", logo: dev("microsoftsqlserver", "original") },
+      { name: "Oracle", logo: dev("oracle", "original") },
+      { name: "Redis", logo: dev("redis", "original") },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      { name: "AWS", logo: dev("amazonwebservices", "original-wordmark") },
+      { name: "Microsoft Azure", logo: dev("azure", "original") },
+      { name: "Google Cloud", logo: dev("googlecloud", "original") },
+      { name: "Vercel", logo: dev("vercel", "original") },
+      { name: "Docker", logo: dev("docker", "original") },
+      { name: "Kubernetes", logo: dev("kubernetes", "original") },
+      { name: "GitHub Actions", logo: dev("githubactions", "original") },
+      { name: "Cloudflare", logo: dev("cloudflare", "original") },
+    ],
+  },
+  {
+    title: "AI & Automation",
+    items: [
+      { name: "OpenAI GPT", logo: si("openai") },
+      { name: "Google Gemini", logo: si("googlegemini") },
+      { name: "Anthropic Claude", logo: si("anthropic") },
+      { name: "LangChain", logo: si("langchain") },
+      { name: "n8n", logo: si("n8n") },
+      { name: "TensorFlow", logo: dev("tensorflow", "original") },
+      { name: "PyTorch", logo: dev("pytorch", "original") },
+      { name: "RAG & Vector Databases", logo: si("pinecone") },
+    ],
+  },
+];
+
+const layoutCss = `
+.go-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.go-grid > * { flex:0 0 calc(33.333% - 14px); box-sizing:border-box; }
+@media (max-width: 960px) { .go-grid > * { flex-basis: calc(50% - 10px); } }
+@media (max-width: 620px) { .go-grid > * { flex-basis: 100%; } }
+.go-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px;
+  box-shadow:0 4px 14px rgba(15,23,42,.06); display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; }
+.go-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(15,23,42,.12); }
+.go-num { color:#2563eb; font-weight:800; font-size:14px; }
+.go-card h3 { margin:8px 0 12px; font-size:19px; }
+.go-card h3 a { color:#0f172a; text-decoration:none; }
+.go-list { list-style:none; padding:0; margin:0; flex:1; }
+.go-list li { padding:6px 0; border-bottom:1px dashed #e2e8f0; font-size:14.5px; }
+.go-list a, .go-list span { color:#475569; text-decoration:none; }
+.go-list a:hover { color:#2563eb; }
+.go-more { margin-top:14px; align-self:flex-start; background:none; border:none; color:#2563eb;
+  font-weight:700; cursor:pointer; padding:0; font-size:14.5px; }
+.go-tech { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; }
+.go-chip { display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px;
+  border:1px solid #e2e8f0; border-radius:12px; background:#f8fafc; text-align:center; font-size:13px; color:#334155; }
+.go-chip img { width:36px; height:36px; object-fit:contain; }
+`;
+
+const PREVIEW = 5;
+
+function ServiceCard({ group, index }: { group: ServiceGroup; index: number }) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? group.items : group.items.slice(0, PREVIEW);
+  const extra = group.items.length - PREVIEW;
+  return (
+    <article className="go-card">
+      <span className="go-num">0{index + 1}</span>
+      <h3>{group.to ? <Link to={group.to}>{group.title}</Link> : group.title}</h3>
+      <ul className="go-list" style={{ minHeight: PREVIEW * 34 }}>
+        {shown.map((item) => (
+          <li key={item.name}>
+            {item.to ? <Link to={item.to}>{item.name}</Link> : <span>{item.name}</span>}
+          </li>
+        ))}
+      </ul>
+      {extra > 0 ? (
+        <button className="go-more" onClick={() => setOpen(!open)}>
+          {open ? "Show less ↑" : `Read more (+${extra}) ↓`}
+        </button>
+      ) : (
+        <div style={{ height: 32 }} />
+      )}
+    </article>
+  );
+}
+
+function TechLogo({ tech }: { tech: Tech }) {
+  const [ok, setOk] = useState(true);
+  return (
+    <div className="go-chip">
+      {ok && <img src={tech.logo} alt={`${tech.name} logo`} loading="lazy" onError={() => setOk(false)} />}
+      <span>{tech.name}</span>
+    </div>
+  );
+}
+
+/* ---------- Country content ---------- */
 const australia: CountryContent = {
   slug: "australia",
   countryNames: ["australia"],
@@ -167,7 +303,6 @@ function findOffice(content: CountryContent) {
 
 function CountryPage({ content }: { content: CountryContent }) {
   const office = findOffice(content);
-
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -184,8 +319,8 @@ function CountryPage({ content }: { content: CountryContent }) {
 
   return (
     <div data-testid={`${content.slug}-page`}>
+      <style>{layoutCss}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
       <PageIntro
         eyebrow={content.eyebrow}
         title={content.title}
@@ -215,6 +350,7 @@ function CountryPage({ content }: { content: CountryContent }) {
         </div>
       </section>
 
+      {/* Services: 3 on top, 2 below, equal size, Read more */}
       <section className="section-block about-principles" data-testid={`${content.slug}-services-section`}>
         <div className="page-container">
           <SectionHeading
@@ -223,24 +359,32 @@ function CountryPage({ content }: { content: CountryContent }) {
             description="One connected partner for software, AI, digital solutions, security and training."
             testId={`${content.slug}-services-heading`}
           />
-          <div className="principles-grid">
+          <div className="go-grid">
             {serviceGroups.map((group, index) => (
-              <article key={group.title} className="principle-card">
-                <span>0{index + 1}</span>
-                <h3>{group.to ? <Link to={group.to}>{group.title}</Link> : group.title}</h3>
-                <ul className="country-service-list">
-                  {group.items.map((item) => (
-                    <li key={item.name}>
-                      {item.to ? (
-                        <Link to={item.to} className="country-service-item">
-                          {item.name}
-                        </Link>
-                      ) : (
-                        <span className="country-service-item">{item.name}</span>
-                      )}
-                    </li>
+              <ServiceCard key={group.title} group={group} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Technologies we use */}
+      <section className="section-block about-principles" data-testid={`${content.slug}-tech-section`}>
+        <div className="page-container">
+          <SectionHeading
+            eyebrow="Technologies We Use"
+            title="Modern Tools for Software, Web and AI Projects"
+            description="The frontend, backend, database, cloud and AI technologies our team uses to build fast, secure and scalable solutions."
+            testId={`${content.slug}-tech-heading`}
+          />
+          <div className="go-grid">
+            {techGroups.map((g) => (
+              <article key={g.title} className="go-card">
+                <h3>{g.title}</h3>
+                <div className="go-tech">
+                  {g.items.map((t) => (
+                    <TechLogo key={t.name} tech={t} />
                   ))}
-                </ul>
+                </div>
               </article>
             ))}
           </div>
@@ -256,7 +400,16 @@ function CountryPage({ content }: { content: CountryContent }) {
             testId={`${content.slug}-reasons-heading`}
           />
           <div className="principles-grid">
-            {content.reasons.map((item, index) => (
+                        {[
+              ...content.reasons.slice(0, 1),
+              { title: "Cost-Effective, Premium Quality", description: "Get enterprise-grade software at offshore pricing, often 40–60% less than local agencies, with no compromise on quality." },
+              { title: "On-Time Delivery, Guaranteed", description: "Clear milestones, weekly progress updates and transparent timelines, so you always know exactly where your project stands." },
+              { title: "AI Built Into Every Solution", description: "We add smart automation, chatbots and analytics to your software, so you get more done with less effort." },
+              { title: "Security First", description: "Every project follows secure coding practices, with VAPT testing and data protection built in from day one." },
+              { title: "24/7 Support & Maintenance", description: "Our team in Dhaka works while you sleep, so issues are fixed fast and your systems stay online around the clock." },
+              { title: "One Partner for Everything", description: "Software, AI, websites, digital marketing, cybersecurity and IT training, all from one accountable team." },
+              { title: "Long-Term Partnership", description: "We don't just deliver and disappear. We grow with your business, with ongoing improvements and honest advice." },
+            ].map((item, index) => (
               <article key={item.title} className="principle-card">
                 <span>0{index + 1}</span>
                 <h3>{item.title}</h3>

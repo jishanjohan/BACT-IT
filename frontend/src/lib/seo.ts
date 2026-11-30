@@ -68,6 +68,27 @@ const pages: Record<string, PageSeo> = {
       "Meet BACT IT, Business Application & Communication Technology. A trusted technology partner for government, banking and enterprise clients in Bangladesh, the USA and Australia.",
     keywords: [...brandKeywords, "about BACT IT", "IT solutions provider Bangladesh", "IT solutions provider Australia", "IT solutions provider USA", "technology partner Dhaka", "Toufiqur Rahaman Jishan"],
   },
+  "/career-counseling": {
+    title: "IT Career Counseling | Course Guide & Career Roadmaps — BACT IT",
+    description:
+      "Free IT career guidance from BACT IT. See what each course needs, where it leads, and step-by-step roadmaps to become a cybersecurity expert, developer, cloud architect, DevOps or AI engineer.",
+    keywords: [...brandKeywords, "IT career counseling Bangladesh", "how to become cybersecurity expert", "IT career roadmap", "CCNA career", "CISSP career", "AI engineer career"],
+  },
+  "/blog": {
+    title: "Blog | IT, Cybersecurity, AI & Software Insights — BACT IT",
+    description: "Articles from BACT IT on software, AI, cybersecurity, networking and IT careers.",
+    keywords: [...brandKeywords, "IT blog Bangladesh", "cybersecurity blog", "AI blog"],
+  },
+  "/videos": {
+    title: "Videos | IT Training & Technology Videos — BACT IT",
+    description: "Watch IT training, cybersecurity and technology videos from BACT IT.",
+    keywords: [...brandKeywords, "IT training videos", "cybersecurity videos"],
+  },
+  "/verify": {
+    title: "Verify Student Certificate & ID — BACT IT",
+    description: "Check that a BACT IT training certificate or student ID is genuine by entering its certificate ID.",
+    keywords: [...brandKeywords, "BACT IT certificate verification", "verify certificate"],
+  },
   "/services": {
     title: "IT Services | Software, Website Development, Cybersecurity & AI in Bangladesh, Australia & USA — BACT IT",
     description:
@@ -161,6 +182,11 @@ const notFound: PageSeo = { ...pages["/services"], noindex: true };
 export function getPageSeo(pathname: string): PageSeo {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (["/admin", "/sign-in", "/sign-up"].some((p) => path.startsWith(p))) return privatePage;
+
+  const blogMatch = path.match(/^\/blog\/([^/]+)$/);
+  if (blogMatch) {
+    return { ...pages["/blog"] };
+  }
 
   const solutionMatch = path.match(/^\/services\/([^/]+)\/([^/]+)$/);
   if (solutionMatch) {

@@ -72,7 +72,7 @@ export default function About() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           color: "#fff",
-          padding: "110px 20px 90px",
+                    padding: "110px 20px 90px", display: "flex", flexDirection: "column", alignItems: "center",
           textAlign: "center",
         }}
       >
@@ -80,7 +80,7 @@ export default function About() {
         <h1 style={{ fontSize: 42, margin: "14px auto", maxWidth: 820 }}>
           Technology with purpose, built around your needs.
         </h1>
-        <p style={{ maxWidth: 720, margin: "0 auto", lineHeight: 1.7, opacity: 0.92 }}>
+                        <p style={{ maxWidth: 720, margin: "0 auto", lineHeight: 1.7, opacity: 0.92, textAlign: "center" }}>
           BACT IT (Business Application &amp; Communication Technology) is a global technology company
           headquartered in Dhaka, Bangladesh, with offices in Sydney, Australia and New York, USA. We deliver
           custom software with AI features, AI solutions, digital solutions, cybersecurity and professional IT
