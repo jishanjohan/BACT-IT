@@ -321,16 +321,54 @@ function CountryPage({ content }: { content: CountryContent }) {
     <div data-testid={`${content.slug}-page`}>
       <style>{layoutCss}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <PageIntro
-        eyebrow={content.eyebrow}
-        title={content.title}
-        description={content.description}
-        testId={`${content.slug}-page-intro`}
-        image={officeImage}
-        imageAlt={content.imageAlt}
-        actionLabel="Book a Free Consultation"
-        actionTo="/contact"
-      />
+            <section
+        style={{
+          backgroundImage: `linear-gradient(rgba(15,23,42,0.78),rgba(30,58,138,0.72)), url('${
+            content.slug === "australia"
+              ? "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1600&q=80"
+              : "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80"
+          }')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          color: "#fff",
+          padding: "110px 20px 90px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ fontSize: 13, letterSpacing: 2, opacity: 0.85 }}>
+          {content.eyebrow.toUpperCase()} · {content.city.toUpperCase()} OFFICE
+        </div>
+        <h1 style={{ fontSize: 40, margin: "14px auto", maxWidth: 900, lineHeight: 1.25 }}>{content.title}</h1>
+        <p style={{ maxWidth: 720, margin: "0 auto", lineHeight: 1.7, opacity: 0.92 }}>{content.description}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 24, maxWidth: 900 }}>
+          {["Custom Software with AI", "AI Solutions & Automation", "Website Design & Development", "Cyber Security (VAPT)", "IT Training", "SEO & Digital Marketing"].map((s) => (
+            <span
+              key={s}
+              style={{
+                background: "rgba(255,255,255,0.12)",
+                border: "1px solid rgba(255,255,255,0.3)",
+                borderRadius: 999,
+                padding: "8px 16px",
+                fontSize: 14,
+                fontWeight: 600,
+              }}
+            >
+              ✓ {s}
+            </span>
+          ))}
+        </div>
+        <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <Link to="/contact" style={{ background: "#f59e0b", color: "#0f172a", padding: "12px 24px", borderRadius: 10, fontWeight: 700, textDecoration: "none" }}>
+            Book a Free Consultation
+          </Link>
+          <a href={whatsapp.href} target="_blank" rel="noreferrer" style={{ border: "2px solid #fff", color: "#fff", padding: "10px 22px", borderRadius: 10, fontWeight: 700, textDecoration: "none" }}>
+            WhatsApp Us
+          </a>
+        </div>
+      </section>
 
       <section className="section-block about-story" data-testid={`${content.slug}-story-section`}>
         <div className="page-container about-story-grid">
