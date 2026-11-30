@@ -202,9 +202,9 @@ function InboxContent() {
             )}
           </>
         )}
-                {me.data?.is_admin && <ServiceContentEditor />}
+            {me.data?.is_admin && <ServiceContentEditor />}
         {me.data?.is_admin && <CertificatesAdmin />}
-        {me.data?.is_admin && <CertificatesAdmin />}
+        {me.data?.is_admin && <MediaAdmin />}
       </div>
 
       <Sheet open={!!selected} onOpenChange={(open) => !open && setSelectedId(null)}>
