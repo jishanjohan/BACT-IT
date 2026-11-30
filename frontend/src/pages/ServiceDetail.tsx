@@ -9,8 +9,17 @@ import WhyChoose from "@/components/WhyChoose";
 import { solutionGroups, type SolutionGroupKey } from "@/lib/solutions-data";
 import { contactDetails, offices, services, whatsapp } from "@/lib/site-data";
 
-const infrastructureImage =
-  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1500&q=85";
+const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1500&q=85`;
+
+const serviceImages: Record<string, { src: string; alt: string }> = {
+  "ict-infrastructure": { src: img("photo-1558494949-ef010cbdcc31"), alt: "Enterprise server racks in a data center" },
+  "cybersecurity": { src: img("photo-1550751827-4bd374c3f58b"), alt: "Cybersecurity digital protection" },
+  "ai-solutions": { src: img("photo-1677442136019-21780ecad995"), alt: "Artificial intelligence technology" },
+  "it-training": { src: img("photo-1524178232363-1fb2b075b655"), alt: "IT training classroom" },
+  "software-development": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
+  "software-solutions": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
+  "software": { src: img("photo-1555066931-4365d14bab8c"), alt: "Software code on screen" },
+};
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -31,7 +40,7 @@ export default function ServiceDetail() {
   }
 
   const enquiryLink = `/contact?service=${encodeURIComponent(service.name)}`;
-  const isInfrastructure = service.slug === "ict-infrastructure";
+  const heroImage = serviceImages[service.slug];
   const solutionGroup = solutionGroups[service.slug as SolutionGroupKey] as (typeof solutionGroups)[SolutionGroupKey] | undefined;
 
   return (
@@ -43,16 +52,18 @@ export default function ServiceDetail() {
           </Link>
         </div>
       </nav>
+
       <PageIntro
         eyebrow="BACT IT services"
         title={service.title}
         description={service.description}
         testId={`service-detail-intro-${service.slug}`}
-        image={isInfrastructure ? infrastructureImage : undefined}
-        imageAlt={isInfrastructure ? "Enterprise server racks in a data center" : undefined}
+        image={heroImage?.src}
+        imageAlt={heroImage?.alt}
         actionLabel="Enquire about this service"
         actionTo={enquiryLink}
       />
+
       <section className="section-block service-detail-body" data-testid={`service-detail-body-${service.slug}`}>
         <div className="page-container">
           {solutionGroup ? (
@@ -68,35 +79,35 @@ export default function ServiceDetail() {
             <TrainingCatalog />
           ) : (
             <>
-            <div className="detail-head">
-              <span className="eyebrow" data-testid={`service-detail-eyebrow-${service.slug}`}>What’s included</span>
-              <h2 data-testid={`service-detail-heading-${service.slug}`}>
-                Explore what we offer in {service.title}.
-              </h2>
-            </div>
-            <div className="detail-cards" data-testid={`service-detail-list-${service.slug}`}>
-              {service.items.map((item, index) => (
-                <article className="detail-card" key={item.title} data-testid={`service-detail-item-${service.slug}-${index + 1}`}>
-                  <span className="detail-card-number" data-testid={`service-detail-item-number-${service.slug}-${index + 1}`}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 data-testid={`service-detail-item-title-${service.slug}-${index + 1}`}>{item.title}</h3>
-                  <p data-testid={`service-detail-item-copy-${service.slug}-${index + 1}`}>{item.description}</p>
-                  {item.features.length > 0 && (
-                    <ul data-testid={`service-detail-item-features-${service.slug}-${index + 1}`}>
-                      {item.features.map((feature) => (
-                        <li key={feature}>
-                          <Check size={15} aria-hidden="true" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </article>
-              ))}
-            </div>
+              <div className="detail-head">
+                <span className="eyebrow" data-testid={`service-detail-eyebrow-${service.slug}`}>What’s included</span>
+                <h2 data-testid={`service-detail-heading-${service.slug}`}>
+                  Explore what we offer in {service.title}.
+                </h2>
+              </div>
+              <div className="detail-cards" data-testid={`service-detail-list-${service.slug}`}>
+                {service.items.map((item, index) => (
+                  <article className="detail-card" key={item.title} data-testid={`service-detail-item-${service.slug}-${index + 1}`}>
+                    <span className="detail-card-number" data-testid={`service-detail-item-number-${service.slug}-${index + 1}`}>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 data-testid={`service-detail-item-title-${service.slug}-${index + 1}`}>{item.title}</h3>
+                    <p data-testid={`service-detail-item-copy-${service.slug}-${index + 1}`}>{item.description}</p>
+                    {item.features.length > 0 && (
+                      <ul data-testid={`service-detail-item-features-${service.slug}-${index + 1}`}>
+                        {item.features.map((feature) => (
+                          <li key={feature}>
+                            <Check size={15} aria-hidden="true" /> {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
             </>
           )}
+
           <div className="customization-note" data-testid={`service-detail-customization-${service.slug}`}>
             <span className="customization-icon" aria-hidden="true">
               <SlidersHorizontal size={20} />
@@ -142,8 +153,10 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
       {service.slug === "ai-solutions" && <ResponsibleAi />}
       {solutionGroup && <WhyChoose testId={`service-detail-why-${service.slug}`} />}
+
       <section className="section-block other-services" data-testid="service-detail-other-services">
         <div className="page-container">
           <div className="other-services-head">
@@ -153,12 +166,7 @@ export default function ServiceDetail() {
             {services
               .filter((item) => item.slug !== service.slug)
               .map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/services/${item.slug}`}
-                  className="other-service-card"
-                  data-testid={`other-service-link-${item.slug}`}
-                >
+                <Link key={item.slug} to={`/services/${item.slug}`} className="other-service-card" data-testid={`other-service-link-${item.slug}`}>
                   <strong>{item.title}</strong>
                   <span>{item.short}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
@@ -167,6 +175,7 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
       <section className="detail-cta" data-testid={`service-detail-cta-${service.slug}`}>
         <div className="page-container detail-cta-inner">
           <div>
