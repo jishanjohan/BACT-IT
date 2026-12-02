@@ -27,10 +27,11 @@ const navigation: NavItem[] = [
     sections: [
       { title: "About BACT IT", to: "/about", links: [] },
       {
-        title: "Global Offices",
+                title: "Global Offices",
         links: [
           { label: "Australia", to: "/australia" },
           { label: "USA", to: "/usa" },
+          { label: "Careers", to: "/careers" },
         ],
       },
     ],

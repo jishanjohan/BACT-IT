@@ -21,6 +21,7 @@ import StudyAbroad from "@/pages/StudyAbroad";
 import SolutionPage from "@/pages/SolutionPage";
 import TrainingTrackPage from "@/pages/TrainingTrackPage";
 import { AustraliaPage, UsaPage } from "@/pages/GlobalOffices";
+import Careers from "@/pages/Careers";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/australia" element={<AustraliaPage />} />
         <Route path="/usa" element={<UsaPage />} />
+        <Route path="/careers" element={<Careers />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/services/:group/:slug" element={<SolutionPage />} />
